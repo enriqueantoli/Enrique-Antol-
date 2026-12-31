@@ -1,0 +1,13 @@
+Error: In order to do this, you must be signed into iCloud.
+Error: In order to do this, you must be signed into iCloud.
+Error: In order to do this, you must be signed into iCloud.
+Error: In order to do this, you must be signed into iCloud.
+Error: In order to do this, you must be signed into iCloud.
+Error: In order to do this, you must be signed into iCloud.
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+total 8
+drwxr-xr-x   3 runner  staff   96 Dec 31 10:18 .
+drwxr-xr-x  12 runner  staff  384 Dec 31 10:18 ..
+-rw-r--r--   1 runner  staff  426 Dec 31 10:19 log.txt
