@@ -1,0 +1,21 @@
+name: Firmar atajos
+on:
+  push:
+    branches: [firma-atajo]
+    paths: ['atajos/**', '.github/workflows/firma.yml']
+permissions:
+  contents: write
+jobs:
+  firma:
+    runs-on: macos-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p firmados
+          for f in CAFD CAFD-Test; do
+            for n in 1 2 3; do shortcuts sign --mode anyone --input "atajos/$f.shortcut" --output "firmados/$f.shortcut" 2>&1 | tee -a firmados/log.txt; [ -s "firmados/$f.shortcut" ] && break; sleep 5; done
+          done
+          sw_vers >> firmados/log.txt; ls -la firmados >> firmados/log.txt
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add firmados; git commit -m "Atajos firmados"; git push
